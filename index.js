@@ -4,14 +4,13 @@ const calculatebutton=document.getElementById(`calculatebutton`);
 
 calculatebutton.addEventListener(`click`,calculateage);
 function calculateage(){
-
+    if(inputage.value===``) return;
     const today = new Date();
     const birthdate = new Date(inputage.value);
     
     let years = today.getFullYear() - birthdate.getFullYear();
     let months = today.getMonth() - birthdate.getMonth();
     let days = today.getDate() - birthdate.getDate();
-    console.log(years)
     if(birthdate>today){
         alert(`invalid DOB`)
         return;
